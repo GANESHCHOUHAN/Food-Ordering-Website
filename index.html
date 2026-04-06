@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foodie's Hub — Delicious Food Delivered</title>
+  <!-- Google Fonts: Display + Body pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <div class="nav-logo">
+        <span class="logo-icon">🍽️</span>
+        <span class="logo-text">Foodie's <em>Hub</em></span>
+      </div>
+   
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Cart Icon with badge -->
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <!-- Hamburger for mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="home">
+    <!-- Decorative blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-tag">🚀 Fast Delivery • Fresh Food</span>
+        <h1 class="hero-heading">
+          Delicious Food<br/>
+          <em>Delivered To</em><br/>
+          Your Door
+        </h1>
+        <p class="hero-sub">Craving something amazing? We bring the best local flavors straight to you — hot, fresh, and on time. Every time.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Order Now <i class="fas fa-arrow-right"></i></a>
+          <a href="#featured" class="btn btn-ghost">Today's Specials</a>
+        </div>
+        <!-- Stats Row -->
+        <div class="hero-stats">
+          <div class="stat"><strong>50K+</strong><span>Happy Customers</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>200+</strong><span>Menu Items</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <div class="hero-ring"></div>
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Delicious burger" class="hero-img"/>
+          <!-- Floating tags -->
+          <div class="float-card float-top">
+            <span>🍕</span>
+            <div><strong>Pizza Margherita</strong><small>Just ordered!</small></div>
+          </div>
+          <div class="float-card float-bottom">
+            <span>⏱️</span>
+            <div><strong>30 min</strong><small>Avg delivery time</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOD MENU SECTION ===================== -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <span class="section-tag">What We Serve</span>
+      <h2 class="section-title">Our <em>Popular</em> Menu</h2>
+      <p class="section-sub">Handpicked favorites, crafted with love and the finest ingredients.</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="snacks">Snacks</button>
+      <button class="filter-tab" data-filter="mains">Mains</button>
+      <button class="filter-tab" data-filter="drinks">Drinks</button>
+      <button class="filter-tab" data-filter="desserts">Desserts</button>
+    </div>
+
+    <!-- Food Cards Grid -->
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- Card 1: Burger -->
+      <div class="food-card" data-category="mains">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Classic Burger" class="card-img" loading="lazy"/>
+          <span class="card-badge">Best Seller</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🍔 Mains</span>
+            <span class="card-rating">★ 4.8</span>
+          </div>
+          <h3 class="card-title">Classic Smash Burger</h3>
+          <p class="card-desc">Double smash patty, cheddar, pickles, secret sauce on a brioche bun.</p>
+          <div class="card-footer">
+            <span class="card-price">₹249</span>
+            <button class="add-cart-btn" onclick="addToCart('Classic Smash Burger', 249, 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Pizza -->
+      <div class="food-card" data-category="mains">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Margherita Pizza" class="card-img" loading="lazy"/>
+          <span class="card-badge new-badge">New</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🍕 Mains</span>
+            <span class="card-rating">★ 4.9</span>
+          </div>
+          <h3 class="card-title">Margherita Pizza</h3>
+          <p class="card-desc">Classic San Marzano tomato, fresh mozzarella, and fragrant basil.</p>
+          <div class="card-footer">
+            <span class="card-price">₹329</span>
+            <button class="add-cart-btn" onclick="addToCart('Margherita Pizza', 329, 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Pasta -->
+      <div class="food-card" data-category="mains">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&q=80" alt="Creamy Pasta" class="card-img" loading="lazy"/>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🍝 Mains</span>
+            <span class="card-rating">★ 4.7</span>
+          </div>
+          <h3 class="card-title">Creamy Pesto Pasta</h3>
+          <p class="card-desc">Penne in a silky basil-pesto cream sauce with roasted cherry tomatoes.</p>
+          <div class="card-footer">
+            <span class="card-price">₹289</span>
+            <button class="add-cart-btn" onclick="addToCart('Creamy Pesto Pasta', 289, 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Sandwich -->
+      <div class="food-card" data-category="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80" alt="Club Sandwich" class="card-img" loading="lazy"/>
+          <span class="card-badge veg-badge">Veg</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🥪 Snacks</span>
+            <span class="card-rating">★ 4.6</span>
+          </div>
+          <h3 class="card-title">Loaded Club Sandwich</h3>
+          <p class="card-desc">Triple-decker with grilled veggies, cheese, and zesty mayo.</p>
+          <div class="card-footer">
+            <span class="card-price">₹179</span>
+            <button class="add-cart-btn" onclick="addToCart('Loaded Club Sandwich', 179, 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Momos -->
+      <div class="food-card" data-category="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&q=80" alt="Steamed Momos" class="card-img" loading="lazy"/>
+          <span class="card-badge">Trending 🔥</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🥟 Snacks</span>
+            <span class="card-rating">★ 4.8</span>
+          </div>
+          <h3 class="card-title">Steamed Veg Momos</h3>
+          <p class="card-desc">Soft steamed dumplings stuffed with spiced cabbage, served with fiery red chutney.</p>
+          <div class="card-footer">
+            <span class="card-price">₹149</span>
+            <button class="add-cart-btn" onclick="addToCart('Steamed Veg Momos', 149, 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: French Fries -->
+      <div class="food-card" data-category="snacks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80" alt="French Fries" class="card-img" loading="lazy"/>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🍟 Snacks</span>
+            <span class="card-rating">★ 4.5</span>
+          </div>
+          <h3 class="card-title">Crispy French Fries</h3>
+          <p class="card-desc">Golden, hand-cut fries seasoned with our signature spice blend. Irresistible!</p>
+          <div class="card-footer">
+            <span class="card-price">₹119</span>
+            <button class="add-cart-btn" onclick="addToCart('Crispy French Fries', 119, 'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Cold Coffee -->
+      <div class="food-card" data-category="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Cold Coffee" class="card-img" loading="lazy"/>
+          <span class="card-badge veg-badge">Veg</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">☕ Drinks</span>
+            <span class="card-rating">★ 4.9</span>
+          </div>
+          <h3 class="card-title">Whipped Cold Coffee</h3>
+          <p class="card-desc">Thick, frothy cold brew blended with milk and a cloud of whipped cream.</p>
+          <div class="card-footer">
+            <span class="card-price">₹159</span>
+            <button class="add-cart-btn" onclick="addToCart('Whipped Cold Coffee', 159, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: Chocolate Cake -->
+      <div class="food-card" data-category="desserts">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Chocolate Cake" class="card-img" loading="lazy"/>
+          <span class="card-badge new-badge">Chef's Pick</span>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-category">🎂 Desserts</span>
+            <span class="card-rating">★ 5.0</span>
+          </div>
+          <h3 class="card-title">Death by Chocolate Cake</h3>
+          <p class="card-desc">Dark chocolate ganache, moist sponge, and chocolate shavings. Pure indulgence.</p>
+          <div class="card-footer">
+            <span class="card-price">₹199</span>
+            <button class="add-cart-btn" onclick="addToCart('Death by Chocolate Cake', 199, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=80&q=60')">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+  </section>
+
+  <!-- ===================== TODAY'S SPECIAL SECTION ===================== -->
+  <section class="featured-section" id="featured">
+    <div class="featured-inner">
+      <div class="section-header light-header">
+        <span class="section-tag light-tag">Limited Time</span>
+        <h2 class="section-title light-title">Today's <em>Special</em> Dishes</h2>
+        <p class="section-sub light-sub">Chef-curated daily specials — available only while stocks last!</p>
+      </div>
+
+      <div class="specials-grid">
+
+        <!-- Special 1 -->
+        <div class="special-card">
+          <div class="special-img-wrap">
+            <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=500&q=80" alt="BBQ Platter" class="special-img" loading="lazy"/>
+          </div>
+          <div class="special-info">
+            <span class="special-label">🔥 Hot Deal</span>
+            <h3>BBQ Feast Platter</h3>
+            <p>A magnificent spread of slow-grilled meats, smoked wings, corn on the cob, and our legendary BBQ sauce.</p>
+            <div class="special-price-row">
+              <div>
+                <span class="special-original">₹899</span>
+                <span class="special-price">₹649</span>
+              </div>
+              <button class="btn btn-accent" onclick="addToCart('BBQ Feast Platter', 649, 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=80&q=60')">
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special 2 -->
+        <div class="special-card">
+          <div class="special-img-wrap">
+            <img src="https://images.unsplash.com/photo-1614777986387-015c2a89c342?w=500&q=80" alt="Sushi Platter" class="special-img" loading="lazy"/>
+          </div>
+          <div class="special-info">
+            <span class="special-label">⭐ Chef's Pick</span>
+            <h3>Sushi Deluxe Platter</h3>
+            <p>Freshly rolled maki, nigiri, and temaki with miso soup and pickled ginger — a Japanese classic.</p>
+            <div class="special-price-row">
+              <div>
+                <span class="special-original">₹799</span>
+                <span class="special-price">₹599</span>
+              </div>
+              <button class="btn btn-accent" onclick="addToCart('Sushi Deluxe Platter', 599, 'https://images.unsplash.com/photo-1614777986387-015c2a89c342?w=80&q=60')">
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special 3 (tall card) -->
+        <div class="special-card special-tall">
+          <div class="special-img-wrap tall-img">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80" alt="Pancake Stack" class="special-img" loading="lazy"/>
+            <div class="tall-overlay">
+              <span class="special-label">🎉 Weekend Special</span>
+              <h3>Fluffy Pancake Stack</h3>
+              <p>Towering stack of buttermilk pancakes, maple syrup, fresh berries &amp; whipped butter.</p>
+              <div class="special-price-row">
+                <div>
+                  <span class="special-original light-strike">₹349</span>
+                  <span class="special-price">₹249</span>
+                </div>
+                <button class="btn btn-white" onclick="addToCart('Fluffy Pancake Stack', 249, 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=80&q=60')">
+                  Order Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CUSTOMER REVIEWS SECTION ===================== -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header">
+      <span class="section-tag">What People Say</span>
+      <h2 class="section-title">Customer <em>Reviews</em></h2>
+      <p class="section-sub">Don't just take our word for it — hear from our happy customers!</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <!-- Review 1 -->
+      <div class="review-card">
+        <div class="review-top">
+          <div class="reviewer-avatar" style="background: #FF6B6B;">A</div>
+          <div class="reviewer-info">
+            <strong>Ananya Sharma</strong>
+            <span>Mumbai, MH</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">"The Smash Burger was absolutely out of this world! Arrived piping hot in under 30 minutes. I've ordered it four times this month already — my go-to comfort food now!"</p>
+        <span class="review-date">March 2025</span>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card review-featured">
+        <div class="review-quote">"</div>
+        <p class="review-text">"I ordered the BBQ Feast Platter for a family dinner and everyone was blown away. The portions were generous, delivery was on time, and the packaging kept everything warm. 10/10 experience!"</p>
+        <div class="review-top" style="margin-top:1.5rem;">
+          <div class="reviewer-avatar" style="background: #4ECDC4;">R</div>
+          <div class="reviewer-info">
+            <strong>Rohan Mehta</strong>
+            <span>Pune, MH</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <span class="review-date">February 2025</span>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card">
+        <div class="review-top">
+          <div class="reviewer-avatar" style="background: #FFD93D; color:#333;">P</div>
+          <div class="reviewer-info">
+            <strong>Priya Nair</strong>
+            <span>Bangalore, KA</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">"The Chocolate Cake is literally the best dessert I've ever had delivered. Rich, moist, and arrived perfectly intact. Foodie's Hub just earned a customer for life!"</p>
+        <span class="review-date">March 2025</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem;">
+          <span class="logo-icon">🍽️</span>
+          <span class="logo-text" style="color:#fff;">Foodie's <em>Hub</em></span>
+        </div>
+        <p>Bringing the city's best flavors to your doorstep. Fresh, fast, and always delicious.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#featured">Today's Specials</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="contact-list">
+          <li><i class="fas fa-map-marker-alt"></i> Indore</li>
+          <li><i class="fas fa-phone"></i> +91 6261861502</li>
+          <li><i class="fas fa-envelope"></i> hello@foodieshub.in</li>
+          <li><i class="fas fa-clock"></i> Open: 9 AM – 11 PM Daily</li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-col">
+        <h4>Get 10% Off</h4>
+        <p style="font-size:0.875rem; margin-bottom:1rem; opacity:0.7;">Subscribe for exclusive deals and tasty updates.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" class="newsletter-input" id="newsletterInput"/>
+          <button class="btn btn-primary newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+        <p class="newsletter-msg" id="newsletterMsg"></p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Foodie's Hub. Made with ❤️ for food lovers everywhere.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <!-- Overlay background (click to close) -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Order <span class="cart-count" id="cartCount">0 items</span></h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close cart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items" id="cartItems">
+      <!-- Empty state shown by default -->
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+        <small>Add some delicious items from our menu!</small>
+        <a href="#menu" class="btn btn-primary" style="margin-top:1rem; display:inline-block;" onclick="closeCart()">Browse Menu</a>
+      </div>
+    </div>
+
+    <!-- Cart Footer with Total -->
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-tax">
+        <span>GST (5%)</span>
+        <span id="cartTax">₹0</span>
+      </div>
+      <div class="cart-delivery">
+        <span>Delivery fee</span>
+        <span class="free-delivery">FREE</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" onclick="checkout()">
+        Proceed to Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+      <button class="btn btn-ghost clear-btn" onclick="clearCart()">
+        Clear Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Link to JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
